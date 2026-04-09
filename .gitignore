@@ -1,7 +1,9 @@
-/target/
+target/
 /.idea/
 /*.iml
 /.mvn/
-/data/
+data/
+*.mv.db
+*.trace.db
 *.log
 .DS_Store

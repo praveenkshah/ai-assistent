@@ -1,9 +1,0 @@
-/Users/praveen.shah/Desktop/Cultfit/ai-assistent/slack-chat-automation/src/main/java/com/ai/assistent/slackchatautomation/SlackChatAutomationApplication.java
-/Users/praveen.shah/Desktop/Cultfit/ai-assistent/slack-chat-automation/src/main/java/com/ai/assistent/slackchatautomation/channelrule/ChannelRule.java
-/Users/praveen.shah/Desktop/Cultfit/ai-assistent/slack-chat-automation/src/main/java/com/ai/assistent/slackchatautomation/channelrule/ChannelRuleController.java
-/Users/praveen.shah/Desktop/Cultfit/ai-assistent/slack-chat-automation/src/main/java/com/ai/assistent/slackchatautomation/channelrule/ChannelRuleRepository.java
-/Users/praveen.shah/Desktop/Cultfit/ai-assistent/slack-chat-automation/src/main/java/com/ai/assistent/slackchatautomation/channelrule/ChannelRuleRequest.java
-/Users/praveen.shah/Desktop/Cultfit/ai-assistent/slack-chat-automation/src/main/java/com/ai/assistent/slackchatautomation/channelrule/ChannelRuleResponse.java
-/Users/praveen.shah/Desktop/Cultfit/ai-assistent/slack-chat-automation/src/main/java/com/ai/assistent/slackchatautomation/channelrule/ChannelRuleService.java
-/Users/praveen.shah/Desktop/Cultfit/ai-assistent/slack-chat-automation/src/main/java/com/ai/assistent/slackchatautomation/common/ApiErrorResponse.java
-/Users/praveen.shah/Desktop/Cultfit/ai-assistent/slack-chat-automation/src/main/java/com/ai/assistent/slackchatautomation/common/ApiExceptionHandler.java
