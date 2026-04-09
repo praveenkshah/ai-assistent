@@ -26,7 +26,7 @@ server:
 
 app:
   slack:
-    enabled: ${SLACK_ENABLED:false}
+    enabled: ${SLACK_ENABLED:true}
     socket-mode: ${SLACK_SOCKET_MODE:true}
     workspace-domain: ${SLACK_WORKSPACE_DOMAIN:}
     bot-token: ${SLACK_BOT_TOKEN:}
@@ -35,7 +35,7 @@ app:
     reply-enabled: ${SLACK_REPLY_ENABLED:true}
     reply-in-thread: ${SLACK_REPLY_IN_THREAD:true}
   openai:
-    enabled: ${OPENAI_ENABLED:false}
+    enabled: ${OPENAI_ENABLED:true}
     api-key: ${OPENAI_API_KEY:}
     model: ${OPENAI_MODEL:gpt-4.1-mini}
     base-url: ${OPENAI_BASE_URL:https://api.openai.com/v1}
