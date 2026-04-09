@@ -1,0 +1,9 @@
+com/ai/assistent/slackchatautomation/channelrule/ChannelRuleResponse.class
+com/ai/assistent/slackchatautomation/channelrule/ChannelRule.class
+com/ai/assistent/slackchatautomation/common/ApiErrorResponse.class
+com/ai/assistent/slackchatautomation/channelrule/ChannelRuleRequest.class
+com/ai/assistent/slackchatautomation/channelrule/ChannelRuleRepository.class
+com/ai/assistent/slackchatautomation/channelrule/ChannelRuleController.class
+com/ai/assistent/slackchatautomation/SlackChatAutomationApplication.class
+com/ai/assistent/slackchatautomation/common/ApiExceptionHandler.class
+com/ai/assistent/slackchatautomation/channelrule/ChannelRuleService.class
