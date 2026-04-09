@@ -13,6 +13,7 @@ No channel mappings or instructions are seeded automatically.
 
 That means each new user must add their own:
 
+- Slack workspace
 - Slack channel ID
 - Channel name
 - Instruction text
@@ -21,6 +22,25 @@ That means each new user must add their own:
 ## Run
 
 ```bash
+mvn -pl slack-chat-automation spring-boot:run
+```
+
+To pass credentials/config from outside, export environment variables or provide Spring properties at runtime.
+Nothing is hardcoded in the service.
+
+Example:
+
+```bash
+export SLACK_ENABLED=true
+export SLACK_SOCKET_MODE=true
+export SLACK_WORKSPACE_DOMAIN=curefit.slack.com
+export SLACK_BOT_TOKEN=xoxb-...
+export SLACK_APP_TOKEN=xapp-...
+export SLACK_SIGNING_SECRET=...
+export OPENAI_ENABLED=true
+export OPENAI_API_KEY=sk-...
+export OPENAI_MODEL=gpt-4.1-mini
+
 mvn -pl slack-chat-automation spring-boot:run
 ```
 
@@ -45,6 +65,7 @@ Example payload:
 
 ```json
 {
+  "workspace": "curefit.slack.com",
   "channelId": "C0123456789",
   "channelName": "billing-support",
   "instruction": "Reply only to billing or refund related questions. Ignore everything else.",
@@ -53,3 +74,13 @@ Example payload:
 ```
 
 This module currently provides configuration storage only. Slack event handling and model-based reply execution can be added on top of these stored rules later.
+
+Now included:
+
+- externalized Slack credentials
+- externalized OpenAI credentials
+- Socket Mode Slack listener
+- local simulation endpoint
+
+For real Slack usage, store either the real Slack `channelId` or a recognizable `channelName`.
+Using the real Slack channel ID is preferred.

@@ -6,16 +6,22 @@ import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import jakarta.persistence.UniqueConstraint;
 
 @Entity
-@Table(name = "channel_rules")
+@Table(
+        name = "channel_rules",
+        uniqueConstraints = @UniqueConstraint(name = "uk_workspace_channel", columnNames = {"workspace", "channel_id"}))
 public class ChannelRule {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(nullable = false, unique = true, length = 64)
+    @Column(nullable = false, length = 128)
+    private String workspace;
+
+    @Column(nullable = false, length = 64)
     private String channelId;
 
     @Column(nullable = false, length = 128)
@@ -33,6 +39,14 @@ public class ChannelRule {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getWorkspace() {
+        return workspace;
+    }
+
+    public void setWorkspace(String workspace) {
+        this.workspace = workspace;
     }
 
     public String getChannelId() {

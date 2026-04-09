@@ -23,8 +23,10 @@ public class ChannelRuleService {
 
     @Transactional
     public ChannelRuleResponse create(ChannelRuleRequest request) {
-        if (channelRuleRepository.existsByChannelId(request.channelId())) {
-            throw new IllegalArgumentException("Channel rule already exists for channelId: " + request.channelId());
+        if (channelRuleRepository.existsByWorkspaceAndChannelId(request.workspace(), request.channelId())) {
+            throw new IllegalArgumentException(
+                    "Channel rule already exists for workspace/channelId: "
+                            + request.workspace() + "/" + request.channelId());
         }
 
         ChannelRule channelRule = new ChannelRule();
@@ -37,11 +39,12 @@ public class ChannelRuleService {
         ChannelRule channelRule = channelRuleRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Channel rule not found for id: " + id));
 
-        channelRuleRepository.findByChannelId(request.channelId())
+        channelRuleRepository.findByWorkspaceAndChannelId(request.workspace(), request.channelId())
                 .filter(existing -> !existing.getId().equals(id))
                 .ifPresent(existing -> {
                     throw new IllegalArgumentException(
-                            "Another channel rule already exists for channelId: " + request.channelId());
+                            "Another channel rule already exists for workspace/channelId: "
+                                    + request.workspace() + "/" + request.channelId());
                 });
 
         apply(channelRule, request);
@@ -57,6 +60,7 @@ public class ChannelRuleService {
     }
 
     private void apply(ChannelRule channelRule, ChannelRuleRequest request) {
+        channelRule.setWorkspace(request.workspace().trim());
         channelRule.setChannelId(request.channelId().trim());
         channelRule.setChannelName(request.channelName().trim());
         channelRule.setInstruction(request.instruction().trim());

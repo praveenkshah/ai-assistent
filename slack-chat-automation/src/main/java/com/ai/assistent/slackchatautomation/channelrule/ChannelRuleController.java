@@ -35,13 +35,13 @@ public class ChannelRuleController {
     }
 
     @PutMapping("/{id}")
-    public ChannelRuleResponse update(@PathVariable Long id, @Valid @RequestBody ChannelRuleRequest request) {
+    public ChannelRuleResponse update(@PathVariable("id") Long id, @Valid @RequestBody ChannelRuleRequest request) {
         return channelRuleService.update(id, request);
     }
 
     @DeleteMapping("/{id}")
     @ResponseStatus(HttpStatus.NO_CONTENT)
-    public void delete(@PathVariable Long id) {
+    public void delete(@PathVariable("id") Long id) {
         channelRuleService.delete(id);
     }
 }

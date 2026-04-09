@@ -5,6 +5,9 @@ import jakarta.validation.constraints.Size;
 
 public record ChannelRuleRequest(
         @NotBlank
+        @Size(max = 128)
+        String workspace,
+        @NotBlank
         @Size(max = 64)
         String channelId,
         @NotBlank
