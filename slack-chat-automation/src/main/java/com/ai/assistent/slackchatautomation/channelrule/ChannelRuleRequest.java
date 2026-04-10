@@ -7,6 +7,10 @@ public record ChannelRuleRequest(
         @NotBlank
         @Size(max = 128)
         String workspace,
+        @Size(max = 32)
+        String workspaceId,
+        @Size(max = 255)
+        String workspaceDomain,
         @NotBlank
         @Size(max = 64)
         String channelId,

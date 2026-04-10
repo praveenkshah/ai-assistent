@@ -14,6 +14,8 @@ No channel mappings or instructions are seeded automatically.
 That means each new user must add their own:
 
 - Slack workspace
+- Slack workspace ID
+- Slack workspace domain
 - Slack channel ID
 - Channel name
 - Instruction text
@@ -65,6 +67,8 @@ Example payload:
 
 ```json
 {
+  "workspaceId": "T0ARR2LG49K",
+  "workspaceDomain": "local-setup.slack.com",
   "workspace": "curefit.slack.com",
   "channelId": "C0123456789",
   "channelName": "billing-support",

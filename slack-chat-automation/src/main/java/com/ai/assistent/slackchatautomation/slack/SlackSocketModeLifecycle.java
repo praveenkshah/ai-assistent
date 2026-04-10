@@ -57,7 +57,12 @@ public class SlackSocketModeLifecycle implements SmartLifecycle {
 
                 String channelName = resolveChannelName(ctx, event.getChannel());
                 ChannelMessageDecision decision = channelMessageProcessor.process(
-                        slackProperties.getWorkspaceDomain(), event.getChannel(), channelName, event.getText());
+                        slackProperties.getWorkspaceDomain(),
+                        firstNonBlank(event.getTeam(), ctx.getTeamId()),
+                        slackProperties.getWorkspaceDomain(),
+                        event.getChannel(),
+                        channelName,
+                        event.getText());
 
                 if (decision.matched() && slackProperties.isReplyEnabled() && StringUtils.hasText(decision.summary())) {
                     String threadTs = slackProperties.isReplyInThread() && StringUtils.hasText(event.getThreadTs())
@@ -82,9 +87,6 @@ public class SlackSocketModeLifecycle implements SmartLifecycle {
     }
 
     private void validateRequiredProperties() {
-        if (!StringUtils.hasText(slackProperties.getWorkspaceDomain())) {
-            throw new IllegalStateException("app.slack.workspace-domain is required when Slack is enabled");
-        }
         if (!StringUtils.hasText(slackProperties.getBotToken())) {
             throw new IllegalStateException("app.slack.bot-token is required when Slack is enabled");
         }
@@ -103,6 +105,13 @@ public class SlackSocketModeLifecycle implements SmartLifecycle {
             log.warn("Unable to resolve Slack channel name for {}: {}", channelId, exception.getMessage());
         }
         return channelId;
+    }
+
+    private String firstNonBlank(String first, String second) {
+        if (StringUtils.hasText(first)) {
+            return first;
+        }
+        return StringUtils.hasText(second) ? second : null;
     }
 
     @Override

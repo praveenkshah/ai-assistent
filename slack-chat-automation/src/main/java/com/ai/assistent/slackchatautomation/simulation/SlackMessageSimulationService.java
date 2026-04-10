@@ -15,7 +15,12 @@ public class SlackMessageSimulationService {
 
     public SlackMessageSimulationResponse simulate(SlackMessageSimulationRequest request) {
         ChannelMessageDecision decision = channelMessageProcessor.process(
-                request.workspace().trim(), request.channelId().trim(), request.channelId().trim(), request.message());
+                request.workspace().trim(),
+                null,
+                null,
+                request.channelId().trim(),
+                request.channelId().trim(),
+                request.message());
         return new SlackMessageSimulationResponse(
                 decision.matched(),
                 decision.service(),

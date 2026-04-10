@@ -3,6 +3,7 @@ package com.ai.assistent.slackchatautomation.channelrule;
 import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.util.StringUtils;
 
 @Service
 public class ChannelRuleService {
@@ -61,9 +62,18 @@ public class ChannelRuleService {
 
     private void apply(ChannelRule channelRule, ChannelRuleRequest request) {
         channelRule.setWorkspace(request.workspace().trim());
+        channelRule.setWorkspaceId(normalizeNullable(request.workspaceId()));
+        channelRule.setWorkspaceDomain(normalizeNullable(request.workspaceDomain()));
         channelRule.setChannelId(request.channelId().trim());
         channelRule.setChannelName(request.channelName().trim());
         channelRule.setInstruction(request.instruction().trim());
         channelRule.setActive(request.active());
+    }
+
+    private String normalizeNullable(String value) {
+        if (!StringUtils.hasText(value)) {
+            return null;
+        }
+        return value.trim();
     }
 }
